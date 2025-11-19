@@ -1,0 +1,44 @@
+Problem statement:
+
+Design a parking lot which can hold n cars of different color and different registration numbers. Every car has been issued a ticket for a spot and the spot has been assigned based on the nearest entry point.
+
+The system should also return some queries such as:
+ - Registration numbers of all cars of a particular Color.
+ - Ticket number in which a car with a given registration number is placed.
+ - Ticket numbers of all tickets where a car of a particular color is placed.
+
+ - create a parking lot
+ - park cars in it
+ - run the above specified queries
+
+
+APPROCH : =
+
+This is an CLI app. where i can run this app using rake command.
+
+There are 3 class for this CLI application car, parking, ticket.
+
+ERD will be Parking lot system
+  Parking 
+    has_many: cars
+
+  Car
+    has_one: ticket
+
+  Ticket 
+    belongs_to: car
+
+There is mappin option in cli using this option we can run the queries
+
+In parking class has hold the create parking logic where admin can decide the the parcking lot capacity. also he can check the remainaing parkig capcity.
+
+Parking class includes the parking validation module where he can check the parking related validation
+
+In Ticket class has hold the ticket number it includes the simple logic.where ticket can increment.
+
+There is one commom helper as well. it holds the comman functionality like generating table.
+
+In Car class has main query logic. where car class allocate the parking slot to the car. get registration numbers by using color,
+ get tickets by color, get tickets by using registration number.
+
+Note :- Please check README.md file 
